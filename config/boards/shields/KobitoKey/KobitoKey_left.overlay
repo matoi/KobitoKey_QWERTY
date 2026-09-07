@@ -93,7 +93,7 @@
     input-processors =
         <&sensor_rotation_left>,
         <&zip_xy_to_scroll_mapper>,
-        <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+        <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
         <&zip_adaptive_scroll_snap>,
         <&zip_directional_scroll_scaler 1 KOBITOKEY_LEFT_SCROLL_SCALE_DIVISOR>;
 
@@ -111,7 +111,7 @@
         input-processors =
             <&sensor_rotation_left>,
             <&zip_xy_to_scroll_mapper>,
-            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+            <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
             <&zip_adaptive_scroll_snap>,
             <&zip_directional_scroll_scaler 1 KOBITOKEY_LEFT_SLOW_SCROLL_SCALE_DIVISOR>;
     };
@@ -129,7 +129,7 @@
         input-processors =
             <&sensor_rotation_right>,
             <&zip_xy_to_scroll_mapper>,
-            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+            <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
             <&zip_adaptive_scroll_snap>,
             <&zip_directional_scroll_scaler 1 KOBITOKEY_RIGHT_SCROLL_SCALE_DIVISOR>;
     };
@@ -140,7 +140,7 @@
         input-processors =
             <&sensor_rotation_right>,
             <&zip_xy_to_scroll_mapper>,
-            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+            <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
             <&zip_adaptive_scroll_snap>,
             <&zip_directional_scroll_scaler 1 KOBITOKEY_RIGHT_SLOW_SCROLL_SCALE_DIVISOR>;
     };
