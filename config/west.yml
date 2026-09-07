@@ -38,6 +38,12 @@ manifest:
     - name: zmk-config-common
       remote: matoi
       revision: main
+    - name: zmk-directional-scroll-scaler
+      remote: matoi
+      revision: main
+    - name: zmk-adaptive-scroll-snap
+      remote: matoi
+      revision: main
     - name: zmk-scroll-snap
       remote: kot149
       revision: v1

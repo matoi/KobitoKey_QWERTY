@@ -2,6 +2,8 @@
 #include "kobitokey.dtsi"
 #include <input/processors.dtsi>
 
+#define KOBITOKEY_RIGHT_CPI 600
+
 &uicr {
     nfct-pins-as-gpios;
 };
@@ -37,7 +39,7 @@
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        cpi = <600>;
+        cpi = <KOBITOKEY_RIGHT_CPI>;
         
         evt-type = <INPUT_EV_REL>;
         x-input-code = <INPUT_REL_X>;

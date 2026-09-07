@@ -2,10 +2,22 @@
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <input/processors.dtsi>
 #include <input/processors/sensor_rotation.dtsi>
+#include <adaptive-scroll-snap.dtsi>
+#include <directional-scroll-scaler.dtsi>
 
 #define POINTING_DEVICE_EXISTS
 #define CDIS_ENABLED
 #include <zmk-config-common/common-const.h>
+
+/* KobitoKey-specific trackball tuning. */
+#define KOBITOKEY_LEFT_CPI 200
+#define KOBITOKEY_SCROLL_SNAP_HORIZONTAL_ANGLE 22
+#define KOBITOKEY_LEFT_CURSOR_SCALE_MULTIPLIER 3
+#define KOBITOKEY_LEFT_CURSOR_SCALE_DIVISOR 1
+#define KOBITOKEY_LEFT_SCROLL_SCALE_DIVISOR 12
+#define KOBITOKEY_RIGHT_SCROLL_SCALE_DIVISOR 36
+#define KOBITOKEY_LEFT_SLOW_SCROLL_SCALE_DIVISOR 24
+#define KOBITOKEY_RIGHT_SLOW_SCROLL_SCALE_DIVISOR 72
 
 &uicr {
     nfct-pins-as-gpios;
@@ -45,7 +57,7 @@
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        cpi = <200>; /* センサー感度 */
+        cpi = <KOBITOKEY_LEFT_CPI>;
 
 
         evt-type = <INPUT_EV_REL>;
@@ -70,22 +82,66 @@
     };
 };
 
+&zip_adaptive_scroll_snap {
+    horizontal-angle-degrees = <KOBITOKEY_SCROLL_SNAP_HORIZONTAL_ANGLE>;
+};
+
 &tb_left_listener {
     status = "okay";
     device = <&tb_left>;
 
     input-processors =
+        <&sensor_rotation_left>,
+        <&zip_xy_to_scroll_mapper>,
+        <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+        <&zip_adaptive_scroll_snap>,
+        <&zip_directional_scroll_scaler 1 KOBITOKEY_LEFT_SCROLL_SCALE_DIVISOR>;
+
+    cursor {
+        layers = <LY_SCRL>;
+
+        input-processors =
             <&sensor_rotation_left>,
-            <&zip_x_scaler 0 1>,
-            <&zip_y_scaler 1 15>,
-            <&zip_xy_to_scroll_mapper>,
-            <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
-            <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>;
+            <&zip_xy_scaler KOBITOKEY_LEFT_CURSOR_SCALE_MULTIPLIER KOBITOKEY_LEFT_CURSOR_SCALE_DIVISOR>;
     };
+
+    slow_scroll {
+        layers = <LY_MDIA>;
+
+        input-processors =
+            <&sensor_rotation_left>,
+            <&zip_xy_to_scroll_mapper>,
+            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+            <&zip_adaptive_scroll_snap>,
+            <&zip_directional_scroll_scaler 1 KOBITOKEY_LEFT_SLOW_SCROLL_SCALE_DIVISOR>;
+    };
+};
 
 &tb_right_listener {
     status = "okay";
 
     input-processors =
         <&sensor_rotation_right>;
+
+    scroller {
+        layers = <LY_SCRL>;
+
+        input-processors =
+            <&sensor_rotation_right>,
+            <&zip_xy_to_scroll_mapper>,
+            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+            <&zip_adaptive_scroll_snap>,
+            <&zip_directional_scroll_scaler 1 KOBITOKEY_RIGHT_SCROLL_SCALE_DIVISOR>;
+    };
+
+    slow_scroll {
+        layers = <LY_MDIA>;
+
+        input-processors =
+            <&sensor_rotation_right>,
+            <&zip_xy_to_scroll_mapper>,
+            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+            <&zip_adaptive_scroll_snap>,
+            <&zip_directional_scroll_scaler 1 KOBITOKEY_RIGHT_SLOW_SCROLL_SCALE_DIVISOR>;
+    };
 };
