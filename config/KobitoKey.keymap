@@ -10,8 +10,3 @@
 #define KEY_POSITIONS_R 5 6 7 8 9 15 16 17 18 19 25 26 27 28 29 KEY_POSITIONS_RH
 
 #include <zmk-config-common/common.keymap>
-
-&ztl_thm_mkp {
-    require-prior-idle-ms = <350>;
-    excluded-positions = <6 7 8 30 32 33 39>;
-};

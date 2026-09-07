@@ -87,6 +87,5 @@
     status = "okay";
 
     input-processors =
-        <&sensor_rotation_right>,
-        <&ztl_thm_mkp LY_MUSE 5000>; /* オートマウスレイヤーの指定とトラボ操作及びマウスボタン押下後に滞留する時間 */
+        <&sensor_rotation_right>;
 };
